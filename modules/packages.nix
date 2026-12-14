@@ -81,6 +81,7 @@ in {
     obsidian # note taking app - frequent updates
     pdfannots2json # command line utility for Obsidian (Zotero Integration plugin)
     krita # painting and image editing
+    pixelorama # pixel art editor
     inkscape # vector graphics editor
     (if config.networking.hostName == "kenzae" then kenzaeVlc else vlc) # media player
     tenacity # audio editor, fork of Audacity
