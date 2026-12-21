@@ -75,7 +75,6 @@ in {
     brave # browser - security updates
     vscode.fhs # IDE - frequent updates
     eclipses.eclipse-java # IDE
-    thunderbird # email client
     discord # chat
     libreoffice # office suite
     obsidian # note taking app - frequent updates
@@ -96,7 +95,7 @@ in {
 
     # Games
     prismlauncher # For Minecraft
-  ] ++ (with pkgs-stable; [
+  ] ++ lib.optional (!config.programs.thunderbird.enable) pkgs.thunderbird ++ (with pkgs-stable; [
     ###### STABLE PACKAGES (rock-solid, infrequent changes) ######
     
     # Gnome apps - stable, reliable, don't need latest versions

@@ -11,6 +11,7 @@
       ./hardware-configuration.nix
       ./graphics.nix
       ./local-llm.nix
+      ./thunderbird-mcp.nix
       # General configuration files.
       ../../modules/time.nix
       ../../modules/nvidia.nix
