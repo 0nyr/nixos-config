@@ -76,6 +76,18 @@
     ];
   };
 
+  users.groups."deploy-xenoglossa" = { };
+  users.users."deploy-xenoglossa" = {
+    isSystemUser = true;
+    group = "deploy-xenoglossa";
+    home = "/var/lib/deploy-xenoglossa";
+    createHome = true;
+    shell = pkgs.bashInteractive;
+    openssh.authorizedKeys.keys = [
+      "restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP/5tkNV280H/e7I/3gjhnR9/rRvuKlH4c6U1/DP0j7l rascoussier.florian@gmail.com kenzae"
+    ];
+  };
+
   # --- SSH: key-only; onyr is the sole admin account. Root break-glass removed at M3
   #     (onyr + passwordless sudo gives the same root access; the real out-of-band
   #     emergency path is the OVH KVM console + rescue mode, not SSH). ---
@@ -86,7 +98,7 @@
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
-      AllowUsers = [ "onyr" "deploy-onyr" "deploy-mamut" ];
+      AllowUsers = [ "onyr" "deploy-onyr" "deploy-mamut" "deploy-xenoglossa" ];
     };
   };
 

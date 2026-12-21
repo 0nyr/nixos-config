@@ -10,5 +10,7 @@
     "d /srv/websites/onyr/releases                  0755 deploy-onyr  deploy-onyr  - -"
     "d /srv/websites/mamut-routing                  0755 deploy-mamut deploy-mamut - -"
     "d /srv/websites/mamut-routing/releases         0755 deploy-mamut deploy-mamut - -"
+    "d /srv/websites/xenoglossa                     0755 deploy-xenoglossa deploy-xenoglossa - -"
+    "d /srv/websites/xenoglossa/releases            0755 deploy-xenoglossa deploy-xenoglossa - -"
   ];
 }

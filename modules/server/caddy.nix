@@ -68,6 +68,14 @@ in
       ${secHeaders}
     '';
 
+    virtualHosts."xenoglossa.onyr.net".extraConfig = ''
+      root * /srv/websites/xenoglossa/current
+      header Cache-Control "no-cache"
+      encode gzip zstd
+      file_server
+      ${secHeaders}
+    '';
+
     virtualHosts."analytics.onyr.net".extraConfig = ''
       encode gzip zstd
       reverse_proxy 127.0.0.1:3000
