@@ -2,7 +2,7 @@
 # checked out under /srv/aelkyr/aelkyr-docker. This module gives it its secrets, its directories, a unit that
 # starts it after Docker, and its Caddy site. The images are built off the server and loaded with "docker load".
 # Written to move as one piece to a dedicated machine later: nothing here depends on the other sites.
-{ config, inputs, lib, ... }:
+{ config, inputs, lib, pkgs, ... }:
 let
   root = "/srv/aelkyr";
   repo = "${root}/aelkyr-docker";
@@ -56,9 +56,9 @@ in
 
   # The containers write the backups as uid 1000. The legal pages are read-only for them.
   systemd.tmpfiles.rules = [
-    "d ${root}            0755 onyr onyr - -"
-    "d ${root}/backups    0700 1000 1000 - -"
-    "d ${root}/documents  0755 onyr onyr - -"
+    "d ${root}            0755 onyr users - -"
+    "d ${root}/backups    0700 onyr users - -"
+    "d ${root}/documents  0755 onyr users - -"
   ];
 
   # Docker restarts the containers by itself (restart: unless-stopped). This unit brings the project up in the
@@ -70,7 +70,7 @@ in
     requires = [ "docker.service" ];
     wants = [ "network-online.target" ];
     unitConfig.ConditionPathExists = "${repo}/tools/prod";
-    path = [ docker ];
+    path = [ docker pkgs.bash ];
     environment.AELKYR_ENV_FILE = config.sops.templates."aelkyr.env".path;
     restartTriggers = [ config.sops.templates."aelkyr.env".content ];
     serviceConfig = {
