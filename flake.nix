@@ -7,16 +7,19 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05"; # Stable channel for rock-solid packages
 
+    # Upgrade the public server independently of desktop packages.
+    nixpkgs-zynzen.url = "github:NixOS/nixpkgs/nixos-26.11";
+
     # Declarative disk partitioning for the zynzen server (used by nixos-anywhere)
     disko = {
       url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      inputs.nixpkgs.follows = "nixpkgs-zynzen";
     };
 
     # Secrets management (sops-nix) for the zynzen server
     sops-nix = {
       url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
+      inputs.nixpkgs.follows = "nixpkgs-zynzen";
     };
     nixos-secrets = {
       url = "git+ssh://git@github.com/0nyr/nixos-secrets.git?ref=main";
@@ -60,10 +63,9 @@
       };
 
       # Headless OVH VPS: public web infrastructure (Caddy + static sites + analytics).
-      # Evaluated against stable nixpkgs 26.05.
-      "zynzen" = nixpkgs-stable.lib.nixosSystem {
+      "zynzen" = inputs.nixpkgs-zynzen.lib.nixosSystem {
         system = system;
-        specialArgs = { inherit inputs pkgs-stable; };
+        specialArgs = { inherit inputs; };
         modules = [
           inputs.disko.nixosModules.disko
           inputs.sops-nix.nixosModules.sops

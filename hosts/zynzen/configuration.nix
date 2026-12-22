@@ -1,5 +1,5 @@
 # Headless OVH VPS "zynzen" — public web infrastructure (Caddy + static sites + analytics).
-# Evaluated against nixpkgs-stable 26.05 via the flake output "zynzen".
+# Evaluated against nixpkgs-zynzen via the flake output "zynzen".
 #
 # Self-contained on purpose: it does NOT import modules/onyr.nix or modules/nixconf.nix,
 # because those carry desktop assumptions (groups networkmanager/docker/vboxusers/storage
@@ -105,12 +105,11 @@
   services.fail2ban.enable = true;
 
   # Cap the persistent journal. The default (10 % of the file system) had grown to 1.9 GB.
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "500M";
 
   # --- Firewall: only 22/80/443 public (covers IPv4 and IPv6) ---
   networking.firewall = {
+    checkReversePath = "strict"; # Preserve the 26.05 default on this single-interface host.
     enable = true;
     allowedTCPPorts = [ 22 80 443 ];
     allowedUDPPorts = [ 443 ]; # HTTP/3 (QUIC); optional
