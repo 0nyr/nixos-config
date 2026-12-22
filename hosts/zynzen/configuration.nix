@@ -15,6 +15,7 @@
     ../../modules/server/websites.nix    # M4: /srv/websites release dirs
     ../../modules/server/analytics.nix   # M7: PostgreSQL + Umami; pgAdmin manual-start
     ../../modules/server/aelkyr.nix      # Aelkyr alpha: compose project behind Caddy
+    ../../modules/server/mail.nix        # send-only mail (Postfix, DKIM) for the services of this server
   ];
 
   networking.hostName = "zynzen";
