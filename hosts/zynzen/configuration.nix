@@ -14,6 +14,7 @@
     ../../modules/server/caddy.nix       # M4: native Caddy ingress
     ../../modules/server/websites.nix    # M4: /srv/websites release dirs
     ../../modules/server/analytics.nix   # M7: PostgreSQL + Umami; pgAdmin manual-start
+    ../../modules/server/aelkyr.nix      # Aelkyr alpha: compose project behind Caddy
   ];
 
   networking.hostName = "zynzen";
