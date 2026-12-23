@@ -9,7 +9,7 @@ let
   host = "aelkyr.onyr.net";
   port = 8095;
   # Tag printed by "tools/prod build": <commit of the game>-<commit of aelkyr-docker>. Changed at each deployment.
-  imageTag = "170aa9d87-7a3ffbf";
+  imageTag = "c87c3a701-7a3ffbf";
   # The send-only mail service of the host (modules/server/mail.nix), seen from the container.
   mailerDsn = "smtp://host.docker.internal:25";
   docker = config.virtualisation.docker.package;
