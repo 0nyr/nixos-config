@@ -74,6 +74,18 @@ in
       ${secHeaders}
     '';
 
+    virtualHosts."yunlei.onyr.net".extraConfig = ''
+      basic_auth {
+        import /var/lib/yunlei/credentials
+      }
+      root * /srv/websites/yunlei/current
+      header Cache-Control "private, no-store"
+      header X-Robots-Tag "noindex, nofollow, noarchive"
+      encode gzip zstd
+      file_server
+      ${secHeaders}
+    '';
+
     virtualHosts."analytics.onyr.net".extraConfig = ''
       encode gzip zstd
       reverse_proxy 127.0.0.1:3000
